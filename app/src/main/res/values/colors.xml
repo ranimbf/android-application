@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Diar Tounsia - Luxury Nude & Terracotta Palette -->
+    <color name="terracotta">#C25B3F</color>
+    <color name="terracotta_dark">#8B3A25</color>
+    <color name="terracotta_light">#E8927A</color>
+    <color name="terracotta_pale">#FAF0EC</color>
+
+    <color name="ivory">#FAF7F2</color>
+    <color name="sand">#E8D5B7</color>
+    <color name="sand_deep">#C4A882</color>
+
+    <color name="charcoal">#2C2417</color>
+    <color name="charcoal_mid">#5C4F3D</color>
+    <color name="muted">#9B8E7E</color>
+
+    <!-- Category Icons Background -->
+    <color name="cat_bg_1">#FFEDD8</color>
+    <color name="cat_bg_2">#F5EBE0</color>
+    <color name="cat_bg_3">#E3D5CA</color>
+    <color name="cat_bg_4">#D5BDAF</color>
+
+    <!-- UI Aliases for Layout Compatibility -->
+    <color name="nude_background">@color/ivory</color>
+    <color name="nude_primary">@color/terracotta</color>
+    <color name="nude_secondary">@color/charcoal_mid</color>
+    <color name="nude_light">@color/terracotta_pale</color>
+    <color name="nude_dark">@color/terracotta_dark</color>
+
+    <color name="bg_gradient_start">@color/terracotta_dark</color>
+    <color name="bg_gradient_end">@color/terracotta</color>
+
+    <color name="text_title">@color/charcoal</color>
+    <color name="text_body">@color/charcoal_mid</color>
+    <color name="text_dark">@color/charcoal</color>
+    <color name="text_muted">@color/muted</color>
+
+    <color name="card_bg">#FFFFFF</color>
+    <color name="card_background">#FFFFFF</color>
+
+    <color name="accent_blue">#A8DADC</color>
+</resources>

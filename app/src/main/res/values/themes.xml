@@ -1,0 +1,24 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.MyApplicationprojet" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Main theme colors -->
+        <item name="colorPrimary">@color/nude_primary</item>
+        <item name="colorPrimaryVariant">@color/nude_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <!-- Secondary colors -->
+        <item name="colorSecondary">@color/accent_blue</item>
+        <item name="colorOnSecondary">@color/text_title</item>
+        <!-- Background and surface -->
+        <item name="android:windowBackground">@color/nude_background</item>
+        <item name="colorSurface">@color/card_bg</item>
+        <!-- Text colors -->
+        <item name="android:textColorPrimary">@color/text_title</item>
+        <item name="android:textColorSecondary">@color/text_body</item>
+
+        <!-- Status bar -->
+        <item name="android:statusBarColor">@color/nude_primary</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+    </style>
+
+    <style name="Theme.MyApplicationprojet" parent="Base.Theme.MyApplicationprojet" />
+</resources>

@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">My Applicationprojet</string>
+    <string name="welcome_title">• BIENVENUE • مرحبا بكم</string>
+    <string name="app_subtitle">Diar Tounsia\nMaisons d\'hôtes</string>
+    <string name="stat_demeures">DEMEURES</string>
+    <string name="stat_regions">REGIONS</string>
+    <string name="stat_moyenne">MOYENNE</string>
+    <string name="search_hint">Rechercher une maison d\'hôtes...</string>
+    <string name="regions_title">Régions</string>
+    <string name="chip_all">Tout</string>
+    <string name="chip_tunis">Tunis</string>
+    <string name="chip_sahel">Sahel</string>
+    <string name="chip_sud">Sud Ouest</string>
+    <string name="title_list">Toutes les demeures</string>
+    <string name="btn_see_all">Voir tout →</string>
+    <string name="add_button_content_description">Ajouter une nouvelle demeure</string>
+</resources>

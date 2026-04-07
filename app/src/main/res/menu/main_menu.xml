@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/filter_all"
+        android:title="Tout afficher"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/filter_tunis"
+        android:title="Tunis"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/filter_sahel"
+        android:title="Sahel"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/filter_sud"
+        android:title="Sud"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/sort_price"
+        android:title="Trier par prix"
+        app:showAsAction="never" />
+</menu>
