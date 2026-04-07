@@ -30,7 +30,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="?attr/actionBarSize"
                     app:navigationIcon="@android:drawable/ic_menu_sort_by_size"
-                    app:title="• BIENVENUE • مرحبا بكم"
+                    app:title="@string/welcome_title"
                     app:titleTextColor="#CCFFFFFF" />
 
                 <TextView
@@ -38,7 +38,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="24dp"
                     android:fontFamily="serif"
-                    android:text="Diar Tounsia\nMaisons d'hôtes"
+                    android:text="@string/app_subtitle"
                     android:textColor="@color/white"
                     android:textSize="28sp"
                     android:textStyle="bold"
@@ -62,13 +62,14 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="0"
+                            tools:text="12"
                             android:textColor="@color/white"
                             android:textSize="18sp"
                             android:textStyle="bold" />
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="DEMEURES"
+                            android:text="@string/stat_demeures"
                             android:textColor="#CCFFFFFF"
                             android:textSize="10sp"
                             android:letterSpacing="0.1" />
@@ -85,13 +86,14 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="0"
+                            tools:text="5"
                             android:textColor="@color/white"
                             android:textSize="18sp"
                             android:textStyle="bold" />
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="REGIONS"
+                            android:text="@string/stat_regions"
                             android:textColor="#CCFFFFFF"
                             android:textSize="10sp"
                             android:letterSpacing="0.1" />
@@ -108,13 +110,14 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="0.0★"
+                            tools:text="4.8★"
                             android:textColor="@color/white"
                             android:textSize="18sp"
                             android:textStyle="bold" />
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="MOYENNE"
+                            android:text="@string/stat_moyenne"
                             android:textColor="#CCFFFFFF"
                             android:textSize="10sp"
                             android:letterSpacing="0.1" />
@@ -160,7 +163,8 @@
                         android:layout_height="20dp"
                         android:layout_marginStart="16dp"
                         android:src="@android:drawable/ic_menu_search"
-                        app:tint="#8D6E63" />
+                        app:tint="#8D6E63"
+                        android:importantForAccessibility="no" />
 
                     <EditText
                         android:id="@+id/edit_text_search"
@@ -168,7 +172,9 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:background="@android:color/transparent"
-                        android:hint="Rechercher une maison d'hôtes..."
+                        android:hint="@string/search_hint"
+                        android:inputType="text"
+                        android:importantForAutofill="no"
                         android:minHeight="48dp"
                         android:padding="12dp"
                         android:textColorHint="#9B8E7E"
@@ -179,7 +185,8 @@
                         android:layout_height="24dp"
                         android:layout_marginEnd="12dp"
                         android:src="@android:drawable/ic_menu_manage"
-                        app:tint="#D5C9BB" />
+                        app:tint="#D5C9BB"
+                        android:importantForAccessibility="no" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -188,7 +195,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="24dp"
                 android:layout_marginTop="24dp"
-                android:text="Régions"
+                android:text="@string/regions_title"
                 android:textColor="@color/charcoal"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -212,9 +219,10 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:background="@drawable/chip_active_bg"
+                        android:minHeight="48dp"
+                        android:gravity="center"
                         android:paddingHorizontal="24dp"
-                        android:paddingVertical="10dp"
-                        android:text="Tout"
+                        android:text="@string/chip_all"
                         android:textColor="@color/white"
                         android:textStyle="bold"
                         android:textSize="12sp"
@@ -227,9 +235,10 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:background="@drawable/chip_inactive_bg"
+                        android:minHeight="48dp"
+                        android:gravity="center"
                         android:paddingHorizontal="24dp"
-                        android:paddingVertical="10dp"
-                        android:text="Tunis"
+                        android:text="@string/chip_tunis"
                         android:textColor="@color/charcoal_mid"
                         android:textSize="12sp"
                         android:clickable="true"
@@ -241,9 +250,10 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:background="@drawable/chip_inactive_bg"
+                        android:minHeight="48dp"
+                        android:gravity="center"
                         android:paddingHorizontal="24dp"
-                        android:paddingVertical="10dp"
-                        android:text="Sahel"
+                        android:text="@string/chip_sahel"
                         android:textColor="@color/charcoal_mid"
                         android:textSize="12sp"
                         android:clickable="true"
@@ -255,9 +265,10 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:background="@drawable/chip_inactive_bg"
+                        android:minHeight="48dp"
+                        android:gravity="center"
                         android:paddingHorizontal="24dp"
-                        android:paddingVertical="10dp"
-                        android:text="Sud Ouest"
+                        android:text="@string/chip_sud"
                         android:textColor="@color/charcoal_mid"
                         android:textSize="12sp"
                         android:clickable="true"
@@ -275,7 +286,8 @@
                     android:id="@+id/tv_title_list"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Toutes les demeures"
+                    android:layout_centerVertical="true"
+                    android:text="@string/title_list"
                     android:textColor="@color/charcoal"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -285,7 +297,9 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
-                    android:text="Voir tout →"
+                    android:minHeight="48dp"
+                    android:gravity="center"
+                    android:text="@string/btn_see_all"
                     android:textColor="@color/terracotta"
                     android:textSize="12sp"
                     android:textStyle="bold"
@@ -326,6 +340,7 @@
         android:layout_marginBottom="86dp"
         android:backgroundTint="@color/terracotta"
         app:tint="@color/white"
-        android:src="@android:drawable/ic_input_add" />
+        android:src="@android:drawable/ic_input_add"
+        android:contentDescription="@string/add_button_content_description" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

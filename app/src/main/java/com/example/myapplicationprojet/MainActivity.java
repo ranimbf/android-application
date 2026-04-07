@@ -22,13 +22,11 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -61,6 +59,8 @@ public class MainActivity extends AppCompatActivity {
                     int id = data.getIntExtra(AddEditGuestHouseActivity.EXTRA_ID, -1);
                     if (id == -1) {
                         guestHouseViewModel.insert(guestHouse);
+                        // On réinitialise les filtres pour voir la nouvelle maison immédiatement
+                        resetFilters();
                         Toast.makeText(this, "Maison ajoutée", Toast.LENGTH_SHORT).show();
                     } else {
                         guestHouse.setId(id);
@@ -84,11 +84,22 @@ public class MainActivity extends AppCompatActivity {
         setupBottomNav();
 
         findViewById(R.id.fab_add).setOnClickListener(v -> openAddActivity());
-        findViewById(R.id.btn_see_all).setOnClickListener(v -> {
+        findViewById(R.id.btn_see_all).setOnClickListener(v -> resetFilters());
+        
+        // S'assurer que les filtres sont à "ALL" au démarrage
+        resetFilters();
+    }
+
+    private void resetFilters() {
+        if (guestHouseViewModel != null) {
             guestHouseViewModel.setShowFavoritesOnly(false);
-            updateTitle("Toutes les demeures");
-            updateChipsUI("Tout");
-        });
+            guestHouseViewModel.setRegionFilter("ALL");
+            guestHouseViewModel.setSearchQuery("");
+        }
+        updateTitle("Toutes les demeures");
+        updateChipsUI("Tout");
+        EditText searchEdit = findViewById(R.id.edit_text_search);
+        if (searchEdit != null) searchEdit.setText("");
     }
 
     private void initViews() {
@@ -140,7 +151,6 @@ public class MainActivity extends AppCompatActivity {
             intent.putExtra("GUEST_HOUSE_LNG", guestHouse.getLongitude());
             intent.putExtra("GUEST_HOUSE_IMAGE", guestHouse.getImageUrl());
             startActivity(intent);
-            overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
         });
     }
 
@@ -165,7 +175,7 @@ public class MainActivity extends AppCompatActivity {
         Set<String> regions = new HashSet<>();
         float totalRating = 0;
         for (GuestHouse g : list) {
-            regions.add(g.getRegion());
+            if (g.getRegion() != null) regions.add(g.getRegion());
             totalRating += g.getRating();
         }
         tvStatRegions.setText(String.valueOf(regions.size()));
@@ -180,17 +190,7 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                // Pour une recherche simple sans modifier le ViewModel en profondeur
-                // on pourrait ajouter une méthode search dans le ViewModel
-                // Mais ici on va filtrer la liste actuelle de l'adapter pour la réactivité
-                String query = s.toString().toLowerCase().trim();
-                if (guestHouseViewModel.getAllGuestHouses().getValue() != null) {
-                    List<GuestHouse> filtered = guestHouseViewModel.getAllGuestHouses().getValue().stream()
-                            .filter(g -> g.getName().toLowerCase().contains(query) || 
-                                        g.getCity().toLowerCase().contains(query))
-                            .collect(Collectors.toList());
-                    adapter.submitList(filtered);
-                }
+                guestHouseViewModel.setSearchQuery(s.toString());
             }
 
             @Override
@@ -227,21 +227,26 @@ public class MainActivity extends AppCompatActivity {
         int white = ContextCompat.getColor(this, R.color.white);
         int gray = ContextCompat.getColor(this, R.color.charcoal_mid);
 
-        chipAll.setBackgroundResource(activeRegion.equals("Tout") ? activeBg : inactiveBg);
-        chipAll.setTextColor(activeRegion.equals("Tout") ? white : gray);
-
-        chipTunis.setBackgroundResource(activeRegion.equals("Tunis") ? activeBg : inactiveBg);
-        chipTunis.setTextColor(activeRegion.equals("Tunis") ? white : gray);
-
-        chipSahel.setBackgroundResource(activeRegion.equals("Sahel") ? activeBg : inactiveBg);
-        chipSahel.setTextColor(activeRegion.equals("Sahel") ? white : gray);
-
-        chipSud.setBackgroundResource(activeRegion.equals("Sud Ouest") ? activeBg : inactiveBg);
-        chipSud.setTextColor(activeRegion.equals("Sud Ouest") ? white : gray);
+        if (chipAll != null) {
+            chipAll.setBackgroundResource(activeRegion.equals("Tout") ? activeBg : inactiveBg);
+            chipAll.setTextColor(activeRegion.equals("Tout") ? white : gray);
+        }
+        if (chipTunis != null) {
+            chipTunis.setBackgroundResource(activeRegion.equals("Tunis") ? activeBg : inactiveBg);
+            chipTunis.setTextColor(activeRegion.equals("Tunis") ? white : gray);
+        }
+        if (chipSahel != null) {
+            chipSahel.setBackgroundResource(activeRegion.equals("Sahel") ? activeBg : inactiveBg);
+            chipSahel.setTextColor(activeRegion.equals("Sahel") ? white : gray);
+        }
+        if (chipSud != null) {
+            chipSud.setBackgroundResource(activeRegion.equals("Sud Ouest") ? activeBg : inactiveBg);
+            chipSud.setTextColor(activeRegion.equals("Sud Ouest") ? white : gray);
+        }
     }
 
     private void updateTitle(String title) {
-        tvTitleList.setText(title);
+        if (tvTitleList != null) tvTitleList.setText(title);
     }
 
     private void setupBottomNav() {
@@ -249,8 +254,7 @@ public class MainActivity extends AppCompatActivity {
         bottomNav.setOnItemSelectedListener(item -> {
             int itemId = item.getItemId();
             if (itemId == R.id.nav_home) {
-                guestHouseViewModel.setShowFavoritesOnly(false);
-                updateTitle("Toutes les demeures");
+                resetFilters();
                 return true;
             } else if (itemId == R.id.nav_favorites) {
                 guestHouseViewModel.setShowFavoritesOnly(true);
@@ -267,22 +271,5 @@ public class MainActivity extends AppCompatActivity {
     private void openAddActivity() {
         Intent intent = new Intent(MainActivity.this, AddEditGuestHouseActivity.class);
         addActivityResultLauncher.launch(intent);
-        overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
-    }
-
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.main_menu, menu);
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        int id = item.getItemId();
-        if (id == R.id.sort_price) {
-            guestHouseViewModel.toggleSortByPrice();
-            return true;
-        }
-        return super.onOptionsItemSelected(item);
     }
 }

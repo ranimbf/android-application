@@ -13,9 +13,9 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/white">
+        android:background="@color/white"
+        android:paddingBottom="16dp">
 
-        <!-- Image de la maison -->
         <ImageView
             android:id="@+id/image_view"
             android:layout_width="match_parent"
@@ -24,7 +24,6 @@
             android:src="@drawable/darjbal"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- Badge de Prix -->
         <TextView
             android:id="@+id/text_view_price"
             android:layout_width="wrap_content"
@@ -40,7 +39,6 @@
             app:layout_constraintTop_toTopOf="parent"
             tools:text="450 TND" />
 
-        <!-- Icône Favoris -->
         <View
             android:id="@+id/card_favorite"
             android:layout_width="40dp"
@@ -61,47 +59,46 @@
             app:layout_constraintTop_toTopOf="@id/card_favorite"
             android:src="@android:drawable/btn_star_big_off" />
 
-        <!-- Contenu textuel -->
-        <LinearLayout
+        <TextView
+            android:id="@+id/text_view_name"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="16dp"
+            android:textColor="@color/charcoal"
+            android:textSize="18sp"
+            android:textStyle="bold"
             app:layout_constraintEnd_toStartOf="@+id/button_delete_item"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/image_view">
+            app:layout_constraintTop_toBottomOf="@id/image_view"
+            tools:text="Dar El Jeld" />
 
-            <TextView
-                android:id="@+id/text_view_name"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textColor="@color/charcoal"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                tools:text="Dar El Jeld" />
+        <TextView
+            android:id="@+id/text_view_location"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/charcoal_mid"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toEndOf="@id/text_view_name"
+            app:layout_constraintStart_toStartOf="@id/text_view_name"
+            app:layout_constraintTop_toBottomOf="@id/text_view_name"
+            tools:text="Tunis, Médina" />
 
-            <TextView
-                android:id="@+id/text_view_location"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:textColor="@color/charcoal_mid"
-                android:textSize="14sp"
-                tools:text="Tunis, Médina" />
+        <RatingBar
+            android:id="@+id/rating_bar"
+            style="?android:attr/ratingBarStyleSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:numStars="5"
+            android:progressTint="#FFB300"
+            android:stepSize="0.5"
+            app:layout_constraintStart_toStartOf="@id/text_view_location"
+            app:layout_constraintTop_toBottomOf="@id/text_view_location"
+            tools:rating="4.5" />
 
-            <RatingBar
-                android:id="@+id/rating_bar"
-                style="?android:attr/ratingBarStyleSmall"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:numStars="5"
-                android:progressTint="#FFB300"
-                android:stepSize="0.5"
-                tools:rating="4.5" />
-        </LinearLayout>
-
-        <!-- Bouton Supprimer -->
         <ImageButton
             android:id="@+id/button_delete_item"
             android:layout_width="48dp"

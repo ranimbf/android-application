@@ -31,12 +31,8 @@ public class GuestHouseAdapter extends ListAdapter<GuestHouse, GuestHouseAdapter
             @Override
             public boolean areContentsTheSame(@NonNull GuestHouse oldItem, @NonNull GuestHouse newItem) {
                 return oldItem.getName().equals(newItem.getName()) &&
-                        oldItem.getRegion().equals(newItem.getRegion()) &&
-                        oldItem.getCity().equals(newItem.getCity()) &&
-                        oldItem.getPrice() == newItem.getPrice() &&
-                        oldItem.getRating() == newItem.getRating() &&
                         oldItem.isFavorite() == newItem.isFavorite() &&
-                        (oldItem.getImageUrl() != null && oldItem.getImageUrl().equals(newItem.getImageUrl()));
+                        oldItem.getRating() == newItem.getRating();
             }
         });
     }
@@ -57,44 +53,26 @@ public class GuestHouseAdapter extends ListAdapter<GuestHouse, GuestHouseAdapter
         holder.textViewPrice.setText(current.getPrice() + " TND");
         holder.ratingBar.setRating(current.getRating());
         
-        // Favorite icon state
-        if (current.isFavorite()) {
-            holder.imageFavorite.setImageResource(android.R.drawable.btn_star_big_on);
-        } else {
-            holder.imageFavorite.setImageResource(android.R.drawable.btn_star_big_off);
-        }
+        holder.imageFavorite.setImageResource(current.isFavorite() ? 
+                android.R.drawable.btn_star_big_on : android.R.drawable.btn_star_big_off);
 
         String imageUrl = current.getImageUrl();
-        Context context = holder.itemView.getContext();
-        
         if (imageUrl != null && !imageUrl.isEmpty()) {
-            if (imageUrl.startsWith("content://") || imageUrl.startsWith("file://")) {
-                holder.imageView.setImageURI(Uri.parse(imageUrl));
+            Context context = holder.itemView.getContext();
+            int resId = context.getResources().getIdentifier(imageUrl, "drawable", context.getPackageName());
+            if (resId != 0) {
+                holder.imageView.setImageResource(resId);
             } else {
-                int resId = context.getResources().getIdentifier(imageUrl, "drawable", context.getPackageName());
-                if (resId != 0) {
-                    holder.imageView.setImageResource(resId);
-                } else {
-                    holder.imageView.setImageResource(android.R.drawable.ic_menu_gallery);
-                }
+                holder.imageView.setImageResource(android.R.drawable.ic_menu_gallery);
             }
-        } else {
-            holder.imageView.setImageResource(android.R.drawable.ic_menu_gallery);
         }
-    }
-
-    public GuestHouse getGuestHouseAt(int position) {
-        return getItem(position);
     }
 
     class GuestHouseViewHolder extends RecyclerView.ViewHolder {
-        private TextView textViewName;
-        private TextView textViewLocation;
-        private TextView textViewPrice;
+        private TextView textViewName, textViewLocation, textViewPrice;
         private RatingBar ratingBar;
-        private ImageView imageView;
+        private ImageView imageView, imageFavorite;
         private ImageButton buttonDelete;
-        private ImageView imageFavorite;
         private View cardFavorite;
 
         public GuestHouseViewHolder(@NonNull View itemView) {
@@ -110,48 +88,30 @@ public class GuestHouseAdapter extends ListAdapter<GuestHouse, GuestHouseAdapter
 
             itemView.setOnClickListener(v -> {
                 int position = getAdapterPosition();
-                if (listener != null && position != RecyclerView.NO_POSITION) {
+                if (listener != null && position != RecyclerView.NO_POSITION)
                     listener.onItemClick(getItem(position));
-                }
             });
 
             buttonDelete.setOnClickListener(v -> {
                 int position = getAdapterPosition();
-                if (deleteListener != null && position != RecyclerView.NO_POSITION) {
+                if (deleteListener != null && position != RecyclerView.NO_POSITION)
                     deleteListener.onDeleteClick(getItem(position));
-                }
             });
 
             cardFavorite.setOnClickListener(v -> {
                 int position = getAdapterPosition();
-                if (favoriteListener != null && position != RecyclerView.NO_POSITION) {
+                if (favoriteListener != null && position != RecyclerView.NO_POSITION)
                     favoriteListener.onFavoriteClick(getItem(position));
-                }
             });
         }
     }
 
-    public interface OnItemClickListener {
-        void onItemClick(GuestHouse guestHouse);
-    }
-
-    public void setOnItemClickListener(OnItemClickListener listener) {
-        this.listener = listener;
-    }
-
-    public interface OnDeleteClickListener {
-        void onDeleteClick(GuestHouse guestHouse);
-    }
-
-    public void setOnDeleteClickListener(OnDeleteClickListener listener) {
-        this.deleteListener = listener;
-    }
-
-    public interface OnFavoriteClickListener {
-        void onFavoriteClick(GuestHouse guestHouse);
-    }
-
-    public void setOnFavoriteClickListener(OnFavoriteClickListener listener) {
-        this.favoriteListener = listener;
-    }
+    public interface OnItemClickListener { void onItemClick(GuestHouse guestHouse); }
+    public void setOnItemClickListener(OnItemClickListener listener) { this.listener = listener; }
+    
+    public interface OnDeleteClickListener { void onDeleteClick(GuestHouse guestHouse); }
+    public void setOnDeleteClickListener(OnDeleteClickListener listener) { this.deleteListener = listener; }
+    
+    public interface OnFavoriteClickListener { void onFavoriteClick(GuestHouse guestHouse); }
+    public void setOnFavoriteClickListener(OnFavoriteClickListener listener) { this.favoriteListener = listener; }
 }
